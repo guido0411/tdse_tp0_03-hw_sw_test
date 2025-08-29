@@ -1,0 +1,92 @@
+============================================================
+DOCUMENTACIÓN - app.c
+============================================================
+
+Fecha: 29/08/2025
+
+------------------------------------------------------------
+1. PROPÓSITO DEL ARCHIVO
+------------------------------------------------------------
+
+Este archivo implementa la lógica principal de la aplicación embebida
+tipo Bare Metal con Event-Triggered Systems (ETS). Gestiona la
+inicialización y actualización de todas las tareas (Task A, B y C)
+y lleva el control de tiempo de ejecución.
+
+------------------------------------------------------------
+2. FUNCIONES PRINCIPALES
+------------------------------------------------------------
+
+void app_init(void)
+- Inicializa la aplicación.
+- Imprime información de diagnóstico con LOGGER_INFO.
+- Inicializa el contador de ciclos (cycle_counter_init()).
+- Inicializa todas las tareas definidas en task_cfg_list (task_x_init).
+- Inicializa los contadores de ticks protegidos por interrupciones.
+
+void app_update(void)
+- Verifica si es necesario actualizar el tick de la aplicación.
+- Itera sobre todas las tareas y ejecuta task_x_update.
+- Calcula y actualiza el tiempo de ejecución acumulado (g_app_runtime_us).
+- Actualiza el WCET (Worst-Case Execution Time) de cada tarea.
+
+void HAL_SYSTICK_Callback(void)
+- Callback del SysTick.
+- Incrementa el tick de la aplicación y el tick de Task C.
+
+------------------------------------------------------------
+3. VARIABLES Y ESTRUCTURAS
+------------------------------------------------------------
+
+Macros:
+- G_APP_CNT_INI: Valor inicial del contador de la aplicación.
+- G_APP_TICK_CNT_INI: Valor inicial del tick de la aplicación.
+- TASK_X_WCET_INI: Valor inicial del WCET de cada tarea.
+- TASK_X_DELAY_MIN: Retardo mínimo configurable.
+
+Estructuras:
+- task_cfg_t:
+    - task_init: puntero a función de inicialización de la tarea.
+    - task_update: puntero a función de actualización de la tarea.
+    - parameters: puntero a parámetros (void*).
+
+- task_dta_t:
+    - WCET: peor tiempo de ejecución medido para la tarea.
+
+Variables globales:
+- g_app_cnt: contador de ciclos de la aplicación.
+- g_app_runtime_us: tiempo acumulado de ejecución.
+- g_app_tick_cnt: tick de la aplicación (volatile).
+- task_dta_list: lista de WCET de cada tarea.
+- task_cfg_list: lista de configuración de tareas.
+
+------------------------------------------------------------
+4. INCLUDES
+------------------------------------------------------------
+
+- main.h: encabezado principal del proyecto.
+- logger.h: logging y trazas.
+- dwt.h: temporización y contadores de ciclo.
+- board.h: configuración de hardware.
+- task_a.h, task_b.h, task_c.h: cabeceras de las tareas.
+
+============================================================
+FIN DEL DOCUMENTO
+============================================================
+"""
+
+# Guardar el archivo .txt
+file_path_app = Path("/mnt/data/documentacion_app.txt")
+file_path_app.write_text(documentacion_app_txt)
+
+file_path_app.name  # Mostrar nombre del archivo para descarga
+
+
+  app.c (app.h)
+   Endless loops, which execute tasks with fixed computing time. This 
+   sequential execution is only deviated from when an interrupt event occurs.
+   Cyclic Executive (Update by Time Code, period = 1mS)
+
+...
+# Contenido de la documentación para app.c sin emojis
+documentacion_app_txt = """

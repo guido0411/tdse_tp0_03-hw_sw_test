@@ -1,0 +1,83 @@
+============================================================
+DOCUMENTACIÓN 
+============================================================
+
+Fecha: 29/08/2025
+------------------------------------------------------------
+ESTRUCTURA GENERAL DEL ARCHIVO
+------------------------------------------------------------
+------------------------------------------------------------
+FUNCIONES CRÍTICAS
+------------------------------------------------------------
+
+Reset_Handler:
+------------------------
+- Llama a SystemInit().
+- Copia el contenido de .data desde flash a RAM.
+- Limpia la sección .bss (memoria no inicializada).
+- Llama a __libc_init_array() (constructores estáticos).
+- Luego llama a main().
+
+Default_Handler:
+------------------------
+- Lazo infinito.
+- Se usa como función por defecto si una interrupción no está implementada.
+
+------------------------------------------------------------
+SECCIONES DE MEMORIA
+------------------------------------------------------------
+
+- _sidata: Dirección de inicio en flash de la sección .data
+- _sdata / _edata: Límites de .data en RAM
+- _sbss / _ebss: Límites de la sección .bss en RAM
+- _estack: Dirección del tope de la pila (stack), definida en linker script
+
+------------------------------------------------------------
+VECTOR DE INTERRUPCIONES (g_pfnVectors)
+------------------------------------------------------------
+
+El vector de interrupciones define la secuencia que el microcontrolador utiliza para atender excepciones/hardware.
+
+Incluye:
+
+- Puntero inicial del stack: _estack
+- Handlers:
+  - Reset_Handler
+  - NMI_Handler
+  - HardFault_Handler
+  - ...hasta...
+  - USBWakeUp_IRQHandler
+  - BootRAM
+
+Todos los handlers son débiles y redirigen a Default_Handler por defecto, lo que permite sobreescribirlos en el código C principal.
+
+------------------------------------------------------------
+USO DE .weak Y .thumb_set
+------------------------------------------------------------
+
+.weak USART1_IRQHandler
+.thumb_set USART1_IRQHandler, Default_Handler
+
+Esto permite definir ISR personalizadas en C:
+
+void USART1_IRQHandler(void) {
+    // Código del usuario
+}
+
+Si no se define, el código usa Default_Handler.
+
+------------------------------------------------------------
+RELACIÓN CON main.c Y SystemInit()
+------------------------------------------------------------
+
+Este archivo se ejecuta antes de cualquier código C. Su función es preparar el entorno:
+
+- Memoria RAM lista.
+- Stack inicializado.
+- Sistema de reloj configurado por SystemInit() (normalmente en system_stm32f1xx.c).
+- Luego se salta a main().
+
+============================================================
+FIN DEL DOCUMENTO
+============================================================
+	

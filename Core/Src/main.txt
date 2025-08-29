@@ -1,0 +1,96 @@
+============================================================
+DOCUMENTACIÓN 
+============================================================
+
+Fecha: 29/08/2025
+
+
+------------------------------------------------------------
+1. TIPOS DE DATOS USADOS
+------------------------------------------------------------
+
+- UART_HandleTypeDef:
+    Tipo definido por HAL para gestionar puertos UART.
+    En este caso, se usa: UART_HandleTypeDef huart2;
+
+- GPIO_InitTypeDef:
+    Tipo usado para configurar pines GPIO (input/output).
+
+- RCC_OscInitTypeDef / RCC_ClkInitTypeDef:
+    Estructuras para inicializar el sistema de reloj (clock).
+
+- uint8_t, uint32_t:
+    Tipos de enteros sin signo (8 y 32 bits), definidos en stdint.h.
+
+------------------------------------------------------------
+2. FUNCIONES / MÉTODOS DEFINIDOS
+------------------------------------------------------------
+
+int main(void)
+------------------------
+Punto de entrada principal. Realiza:
+
+- HAL_Init(): inicializa la HAL.
+- SystemClock_Config(): configura reloj.
+- MX_GPIO_Init(): inicializa puertos GPIO.
+- MX_USART2_UART_Init(): inicia UART2 a 115200 baudios.
+- app_init(): inicia lógica de aplicación.
+- Bucle infinito con app_update(): ciclo principal de la app.
+
+void SystemClock_Config(void)
+------------------------
+Configura el reloj del sistema:
+- Usa HSI como fuente de reloj (16 MHz).
+- Configura PLL para obtener una frecuencia más alta (16 * 8 = 128 MHz).
+- Define divisores de buses AHB, APB1 y APB2.
+
+static void MX_USART2_UART_Init(void)
+------------------------
+Inicializa UART2:
+- Baudrate: 115200
+- Modo: TX/RX
+- Paridad: Ninguna
+- Flujo de control: Ninguno
+
+static void MX_GPIO_Init(void)
+------------------------
+Inicializa los pines GPIO:
+- Configura LED2 como salida (LD2).
+- Configura botón B1 como interrupción externa (GPIO_MODE_IT_RISING).
+
+void Error_Handler(void)
+------------------------
+Función que se llama ante errores críticos. Desactiva interrupciones y entra en bucle infinito.
+
+void assert_failed(uint8_t *file, uint32_t line)
+------------------------
+Solo si USE_FULL_ASSERT está definido.
+Muestra por consola el archivo y línea del error de parámetro.
+
+------------------------------------------------------------
+3. LIBRERÍAS / MÓDULOS USADOS
+------------------------------------------------------------
+
+HAL (Hardware Abstraction Layer):
+- HAL_Init(), HAL_GPIO_Init(), HAL_UART_Init() y más.
+
+Archivos personalizados:
+- logger.h: (no se detalla su uso en este archivo)
+- app.h: contiene las funciones app_init() y app_update()
+
+------------------------------------------------------------
+4. FUNCIONES EXTERNAS USADAS
+------------------------------------------------------------
+
+app_init(), app_update():
+→ Declaradas en app.h. Lógica principal de la aplicación.
+→ Separación de lógica de negocio del archivo main.c.
+
+initialise_monitor_handles():
+→ Usada si LOGGER_CONFIG_USE_SEMIHOSTING == 1.
+→ Habilita impresión por consola vía semihosting.
+
+============================================================
+FIN DEL DOCUMENTO
+============================================================
+

@@ -1,0 +1,78 @@
+  
+============================================================
+DOCUMENTACIÓN - task_a.c
+============================================================
+
+Fecha: 29/08/2025
+------------------------------------------------------------
+1. PROPÓSITO DEL ARCHIVO
+------------------------------------------------------------
+
+Este archivo implementa la lógica de la "Tarea A" (Task A) en un entorno
+de aplicación embebida. Se trata de una tarea de ejecución bloqueante,
+con funcionalidad configurable a través de macros de preprocesador.
+
+------------------------------------------------------------
+2. FUNCIONES DEFINIDAS
+------------------------------------------------------------
+
+void task_a_init(void *parameters)
+- Inicializa la tarea.
+- Imprime mensajes de diagnóstico (logger).
+- Inicializa el contador global g_task_a_cnt.
+
+void task_a_update(void *parameters)
+- Ejecuta la lógica principal de la tarea dependiendo de la macro TEST_X.
+
+  - TEST_0:
+    - Incrementa g_task_a_cnt.
+    - Realiza un bucle vacío desde 0 hasta TASK_A_CNT_MAX.
+
+  - TEST_1:
+    - Espera bloqueante de TASK_A_DEL_MAX milisegundos usando HAL_Delay().
+
+  - TEST_2:
+    - Sección vacía reservada para lógica generada por IA.
+
+------------------------------------------------------------
+3. VARIABLES Y MACROS DEFINIDAS
+------------------------------------------------------------
+
+Macros:
+- G_TASK_A_CNT_INI: Valor inicial del contador global.
+- TASK_A_CNT_INI, TASK_A_CNT_MAX: Rango del bucle en TEST_0.
+- TASK_A_DEL_INI, TASK_A_DEL_MAX: Control del retardo en TEST_1.
+
+Variables globales:
+- g_task_a_cnt (externa): Contador global de ejecuciones de la tarea.
+
+Constantes:
+- p_task_a: Cadena descriptiva de la tarea (const char *).
+
+------------------------------------------------------------
+4. INCLUDES
+------------------------------------------------------------
+
+- main.h: Encabezado general del proyecto.
+- logger.h: Utilizado para imprimir mensajes por consola.
+- dwt.h: Utilidades para debug y temporización (opcional).
+- board.h, app.h: Incluyen configuración de hardware y lógica de aplicación.
+
+============================================================
+FIN DEL DOCUMENTO
+============================================================
+  
+  task_a.c (task_a.h) 
+   Blocking Code
+
+...
+
+  task_b.c (task_b.h)
+   Non-Blocking Code
+
+...
+
+  task_c.c (task_c.h)
+   Update by Time Code
+
+...
